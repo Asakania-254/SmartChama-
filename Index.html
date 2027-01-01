@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartChama | Group Management Platform</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Smart<span>Chama</span></div>
+    <>
+      <nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#features">Features</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#security">Security</a>
+  <a href="#register">Register Group</a>
+  <a href="#login">Group Login</a>
+      </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="tagline">ONE PLATFORM. MANY GROUPS.</p>
+      <h1>Manage Your Group.<br>Grow Together.</h1>
+      <p>
+        A simple and secure platform for Chamas, SACCOs,
+        Investment Groups and Welfare Groups.
+      </p>
+      <div class="hero-buttons">
+  <a href="#register" class="btn primary">Register Your Group →</a>
+  <a href="#login" class="btn secondary">Group Login →</a>
+  <a href="#features" class="btn secondary">Explore Features</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>Who Can Use SmartChama?</h2>
+      <div class="group-types">
+        <div class="group-card">Chamas</div>
+        <div class="group-card">SACCOs</div>
+        <div class="group-card">Investment Groups</div>
+        <div class="group-card">Welfare Groups</div>
+        <div class="group-card">Table Banking Groups</div>
+      </div>
+    </section>
+<section id="features" class="section">
+  <h2>Everything Your Group Needs</h2>
+  <p>Manage your group from one simple platform.</p>
+
+  <div class="group-types">
+    <div class="group-card">Member Management</div>
+    <div class="group-card">Contributions & Savings</div>
+    <div class="group-card">Loans & Repayments</div>
+    <div class="group-card">Financial Reports</div>
+    <div class="group-card">Meetings & Announcements</div>
+    <div class="group-card">Group Documents</div>
+  </div>
+</section>
+    <section id="how-it-works" class="section">
+  <h2>How SmartChama Works</h2>
+  <p>Getting started is simple.</p>
+
+  <div class="group-types">
+    <div class="group-card">
+      <h3>1. Register</h3>
+      <p>Create your group's SmartChama account.</p>
+    </div>
+
+    <div class="group-card">
+      <h3>2. Add Members</h3>
+      <p>Register members and assign group roles.</p>
+    </div>
+
+    <div class="group-card">
+      <h3>3. Manage Together</h3>
+      <p>Track contributions, loans and group activities.</p>
+    </div>
+  </div>
+    </section>
+    <section id="security" class="section">
+  <h2>Your Group. Your Records. Your Control.</h2>
+
+  <p>
+    Every group will have its own private dashboard.
+    Members will only access information they are
+    authorised to view.
+  </p>
+
+  <p>
+    SmartChama is being developed with secure login,
+    group-based access and protected financial records.
+  </p>
+    </section>
+    < id="register" class="section">
+      <h2>Register Your Group</h2>
+      <p>Create your group's own secure SmartChama account.</p>
+      
+<div class="form-card">
+  <h3>Register Your Group</h3>
+  <p>Enter your group and administrator details below.</p>
+
+  <form id="groupRegistrationForm">
+
+    <h4>Group Information</h4>
+
+    <input type="text" id="groupName"
+      placeholder="Group Name" required>
+
+    <select id="groupType" required>
+      <option value="">Select Group Type</option>
+      <option value="Chama">Chama</option>
+      <option value="SACCO">SACCO</option>
+      <option value="Investment Group">Investment Group</option>
+      <option value="Welfare Group">Welfare Group</option>
+      <option value="Table Banking Group">Table Banking Group</option>
+    </select>
+
+    <input type="text" id="county"
+      placeholder="County" required>
+
+    <input type="text" id="town"
+      placeholder="Town" required>
+
+    <input type="tel" id="groupPhone"
+      placeholder="Group Phone Number" required>
+
+    <h4>Administrator Information</h4>
+
+    <input type="text" id="adminName"
+      placeholder="Administrator Full Name" required>
+
+    <input type="email" id="adminEmail"
+      placeholder="Administrator Email Address" required>
+
+    <input type="password" id="adminPassword"
+      placeholder="Create Password (minimum 8 characters)"
+      minlength="8" required>
+
+    <button type="submit" class="btn primary">
+      Register My Group
+    </button>
+
+  </form>
+</div>
+
+    
+<section id="login" class="section">
+  <h2>Group Login</h2>
+  <p>Access your group's private dashboard.</p>
+
+  <div class="form-card">
+    <h3>Administrator Login</h3>
+    <p>Enter your account details to continue.</p>
+
+    <form id="groupLoginForm">
+
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Email Address"
+        required
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        required
+      >
+
+      <button type="submit" class="btn primary">
+        Sign In
+      </button>
+
+    </form>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 SmartChama. All rights reserved.</p>
+    <p>Manage Together. Grow Together.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="Script.js"></script>
+
+</body>
+</html>
