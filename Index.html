@@ -4,192 +4,969 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartChama | Group Management Platform</title>
+  <title>SmartChama | Group Management</title>
   <link rel="stylesheet" href="Style.css">
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="logo">Smart<span>Chama</span></div>
-    <>
-      <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#features">Features</a>
-  <a href="#how-it-works">How It Works</a>
-  <a href="#security">Security</a>
-  <a href="#register">Register Group</a>
-  <a href="#login">Group Login</a>
-      </nav>
+  <header class="topbar">
+    <h2>SmartChama</h2>
+    <span>Group Finance Made Simple</span>
   </header>
-
-  <main>
-    <section id="home" class="hero">
-      <p class="tagline">ONE PLATFORM. MANY GROUPS.</p>
-      <h1>Manage Your Group.<br>Grow Together.</h1>
-      <p>
-        A simple and secure platform for Chamas, SACCOs,
-        Investment Groups and Welfare Groups.
-      </p>
-      <div class="hero-buttons">
-  <a href="#register" class="btn primary">Register Your Group →</a>
-  <a href="#login" class="btn secondary">Group Login →</a>
-  <a href="#features" class="btn secondary">Explore Features</a>
-      </div>
+<main class="container">
+    <section class="welcome">
+      <p>YOUR CHAMA, YOUR FUTURE</p>
+      <h1>Manage your group with confidence.</h1>
+      <p>Track savings, contributions, loans and reports in one place.</p>
+      <button onclick="showSection('login')">Get Started</button>
+      <button onclick="showSection('dashboard')">
+  Preview Member Dashboard
+      </button>
     </section>
 
-    <section id="about" class="section">
-      <h2>Who Can Use SmartChama?</h2>
-      <div class="group-types">
-        <div class="group-card">Chamas</div>
-        <div class="group-card">SACCOs</div>
-        <div class="group-card">Investment Groups</div>
-        <div class="group-card">Welfare Groups</div>
-        <div class="group-card">Table Banking Groups</div>
-      </div>
-    </section>
-<section id="features" class="section">
-  <h2>Everything Your Group Needs</h2>
-  <p>Manage your group from one simple platform.</p>
+    
+<section id="home">
+  <h2>Welcome to SmartChama 👋</h2>
+  <p>Manage your savings, loans and group activities easily.</p>
+<div class="dashboard-summary">
 
-  <div class="group-types">
-    <div class="group-card">Member Management</div>
-    <div class="group-card">Contributions & Savings</div>
-    <div class="group-card">Loans & Repayments</div>
-    <div class="group-card">Financial Reports</div>
-    <div class="group-card">Meetings & Announcements</div>
-    <div class="group-card">Group Documents</div>
+  <div class="summary-card">
+    <h4>Total Group Savings</h4>
+    <p id="homeTotalSavings">KES 0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>Registered Members</h4>
+    <p id="homeTotalMembers">0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>Outstanding Loans</h4>
+    <p id="homeOutstandingLoans">KES 0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>Pending Requests</h4>
+    <p id="homePendingRequests">0</p>
+  </div>
+
+</div>
+  <h3>What would you like to do?</h3>
+
+  <div class="services">
+
+    <article class="card" onclick="showSection('contribute')">
+      <h3>💰 Savings</h3>
+      <p>Make contributions and track your savings.</p>
+      <button type="button">Open Savings</button>
+    </article>
+
+    <article class="card" onclick="showSection('loan')">
+      <h3>🤝 Loans</h3>
+      <p>Apply for loans and manage repayments.</p>
+      <button type="button">Open Loans</button>
+    </article>
+
+    <article class="card" onclick="showSection('members')">
+      <h3>👥 Members</h3>
+      <p>View and manage Chama members.</p>
+      <button type="button">View Members</button>
+    </article>
+
+    <article class="card" onclick="showSection('reports')">
+      <h3>📊 Reports</h3>
+      <p>Review group financial activity.</p>
+      <button type="button">View Reports</button>
+    </article>
+
+    <article class="card" onclick="showSection('transactions')">
+      <h3>📋 Transactions</h3>
+      <p>Review your financial transactions.</p>
+      <button type="button">View Transactions</button>
+    </article>
+
+    <article class="card" onclick="showSection('treasurer')">
+      <h3>🧑‍💼 Treasurer</h3>
+      <p>Manage contributions, loans and repayments.</p>
+      <button type="button">Open Treasurer</button>
+    </article>
+
   </div>
 </section>
-    <section id="how-it-works" class="section">
-  <h2>How SmartChama Works</h2>
-  <p>Getting started is simple.</p>
 
-  <div class="group-types">
-    <div class="group-card">
-      <h3>1. Register</h3>
-      <p>Create your group's SmartChama account.</p>
-    </div>
+  
+<section id="login" class="card hidden">
+  <h2>Welcome Back 👋</h2>
+  <p>Log in to your SmartChama account.</p>
 
-    <div class="group-card">
-      <h3>2. Add Members</h3>
-      <p>Register members and assign group roles.</p>
-    </div>
+  <form id="loginForm">
+    <label>Email address</label>
+    <input type="email" id="loginEmail"
+      placeholder="Enter your email" required>
 
-    <div class="group-card">
-      <h3>3. Manage Together</h3>
-      <p>Track contributions, loans and group activities.</p>
-    </div>
-  </div>
-    </section>
-    <section id="security" class="section">
-  <h2>Your Group. Your Records. Your Control.</h2>
+    <label>Password</label>
+    <input type="password" id="loginPassword"
+      placeholder="Enter your password" required>
 
-  <p>
-    Every group will have its own private dashboard.
-    Members will only access information they are
-    authorised to view.
+    <button type="submit">Log In</button>
+  </form>
+
+  <p>Don't have an account?
+    <a href="#" onclick="showSection('register'); return false;">
+      Register here
+    </a>
   </p>
 
-  <p>
-    SmartChama is being developed with secure login,
-    group-based access and protected financial records.
-  </p>
-    </section>
-    < id="register" class="section">
-      <h2>Register Your Group</h2>
-      <p>Create your group's own secure SmartChama account.</p>
-      
-<div class="form-card">
-  <h3>Register Your Group</h3>
-  <p>Enter your group and administrator details below.</p>
+  <button class="secondary"
+    onclick="showSection('home')">Back to Home</button>
+  <p id="loginMessage"></p>
+</section>
 
-  <form id="groupRegistrationForm">
+<section id="register" class="card hidden">
+  <h2>Create Your Account</h2>
+  <p>Join SmartChama and manage your group's finances.</p>
 
-    <h4>Group Information</h4>
+  <form id="registerForm">
+    <label>Full name</label>
+    <input type="text" id="fullName"
+      placeholder="Enter your full name" required>
 
-    <input type="text" id="groupName"
-      placeholder="Group Name" required>
+    <label>Phone number</label>
+    <input type="tel" id="phone"
+      placeholder="e.g. 0712345678" required>
 
-    <select id="groupType" required>
-      <option value="">Select Group Type</option>
-      <option value="Chama">Chama</option>
-      <option value="SACCO">SACCO</option>
-      <option value="Investment Group">Investment Group</option>
-      <option value="Welfare Group">Welfare Group</option>
-      <option value="Table Banking Group">Table Banking Group</option>
-    </select>
+    <label>Email address</label>
+    <input type="email" id="registerEmail"
+      placeholder="Enter your email" required>
 
-    <input type="text" id="county"
-      placeholder="County" required>
-
-    <input type="text" id="town"
-      placeholder="Town" required>
-
-    <input type="tel" id="groupPhone"
-      placeholder="Group Phone Number" required>
-
-    <h4>Administrator Information</h4>
-
-    <input type="text" id="adminName"
-      placeholder="Administrator Full Name" required>
-
-    <input type="email" id="adminEmail"
-      placeholder="Administrator Email Address" required>
-
-    <input type="password" id="adminPassword"
-      placeholder="Create Password (minimum 8 characters)"
+    <label>Password</label>
+    <input type="password" id="registerPassword"
+      placeholder="At least 8 characters"
       minlength="8" required>
 
-    <button type="submit" class="btn primary">
-      Register My Group
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p>Already registered?
+    <a href="#" onclick="showSection('login'); return false;">
+      Log in here
+    </a>
+  </p>
+
+  <button class="secondary"
+    onclick="showSection('home')">Back to Home</button>
+  <p id="registerMessage"></p>
+</section>
+  
+<!-- SMARTCHAMA MEMBER DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+  <div class="dash-heading">
+    <div>
+      <p class="small-text">WELCOME BACK,</p>
+      <h2 id="memberName">SmartChama Member 👋</h2>
+      <p>Your financial future starts here.</p>
+    </div>
+    <div class="avatar">SC</div>
+  </div>
+
+  <!-- MEMBER ANNOUNCEMENT INBOX -->
+  <div class="announcement-inbox">
+
+    <h3>📢 My Announcements</h3>
+
+    <p>Messages and important updates from your Chama.</p>
+
+    <div id="memberAnnouncementCount">
+      Loading announcements...
+    </div>
+
+    <div id="memberAnnouncementList">
+      <p>Your announcements will appear here.</p>
+    </div>
+
+  </div>
+  <!-- END MEMBER ANNOUNCEMENT INBOX -->
+
+  <div class="balance-card">
+    <p>MY TOTAL SAVINGS</p>
+    <h1 id="mySavings">KES 12,500.00</h1>
+    <p>Sample balance for demonstration</p>
+  </div>
+
+  <div class="dash-grid">
+    <div class="stat-card">
+      <span>👥</span>
+      <p>Group Wallet</p>
+      <h3 id="groupWallet">KES 85,000</h3>
+    </div>
+
+    <div class="stat-card">
+      <span>💳</span>
+      <p>My Outstanding Loan</p>
+      <h3 id="myLoan">KES 5,000</h3>
+    </div>
+
+    <div class="stat-card">
+      <span>📅</span>
+      <p>This Month's Savings</p>
+      <h3>KES 2,000</h3>
+    </div>
+
+    <div class="stat-card">
+      <span>🤝</span>
+      <p>My Contributions</p>
+      <h3>8 Payments</h3>
+    </div>
+  </div>
+
+  <h3 class="section-title">Quick Actions</h3>
+
+  <div class="action-grid">
+    <button onclick="showSection('contribute')">
+      💰 Contribute
+    </button>
+
+    <button onclick="showSection('loan')">
+      📝 Request Loan
+    </button>
+
+    <button onclick="showSection('transactions')">
+      📊 Transactions
+    </button>
+
+    <button onclick="showSection('home')">
+      🏠 Home
+    </button>
+    <button type="button" onclick="showSection('treasurer')">
+  Treasurer Dashboard
+    </button>
+  </div>
+
+  <h3 class="section-title">Recent Transactions</h3>
+
+  <div class="transaction-list">
+    <div class="transaction">
+      <div>
+        <strong>Monthly Contribution</strong>
+        <p>24 October 2026</p>
+      </div>
+      <strong class="positive">+ KES 2,000</strong>
+    </div>
+
+    <div class="transaction">
+      <div>
+        <strong>Loan Repayment</strong>
+        <p>20 October 2026</p>
+      </div>
+      <strong class="negative">- KES 1,000</strong>
+    </div>
+
+    <div class="transaction">
+      <div>
+        <strong>Registration Contribution</strong>
+        <p>10 October 2026</p>
+      </div>
+      <strong class="positive">+ KES 500</strong>
+    </div>
+  </div>
+
+  <p class="demo-note">
+    Demo mode: all balances and transactions above are sample data.
+  </p>
+
+  <button class="secondary" onclick="logoutDemo()">
+    Log Out
+  </button>
+
+</section>
+<!-- END MEMBER DASHBOARD -->
+
+  
+</main>
+  
+  <footer>SmartChama © 2026</footer>
+  
+<!-- SMARTCHAMA CONTRIBUTIONS SCREEN -->
+<section id="contribute" class="hidden">
+  <div class="contribution-page">
+    <button type="button" class="back-btn"
+      onclick="showSection('dashboard')">
+      ← Back to Dashboard
+    </button>
+
+    <h2>Contributions & Savings</h2>
+    <p>Save together. Grow together.</p>
+
+    <div class="contribution-balance">
+      <p>My Current Savings</p>
+      <h2 id="contributionBalance">KES 12,500.00</h2>
+    </div>
+    
+<div class="contribution-balance">
+  <p>Total Approved Chama Contributions</p>
+  <h2 id="groupTotalContributions">KES 0.00</h2>
+</div>
+
+
+    <form id="contributionForm">
+      <label for="contributionAmount">Contribution Amount (KES)</label>
+      <input
+        type="number"
+        id="contributionAmount"
+        min="1"
+        step="1"
+        placeholder="Enter amount"
+        required
+      />
+
+      <label for="contributionType">Contribution Type</label>
+      <select id="contributionType" required>
+        <option value="Regular Savings">Regular Savings</option>
+        <option value="Welfare">Welfare</option>
+        <option value="Emergency Fund">Emergency Fund</option>
+        <option value="Loan Repayment">Loan Repayment</option>
+      </select>
+
+      <label for="paymentMethod">Payment Method</label>
+      <select id="paymentMethod" required>
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="Cash">Cash</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+
+      <div id="mpesaInfo">
+        <label for="mpesaPhone">M-Pesa Phone Number</label>
+        <input
+          type="tel"
+          id="mpesaPhone"
+          placeholder="e.g. 07XXXXXXXX"
+        />
+        <p class="demo-warning">
+          Demo only: this will not request or confirm a real M-Pesa payment.
+        </p>
+      </div>
+
+      <button type="submit" class="contribution-btn">
+        Record Demo Contribution
+      </button>
+    </form>
+
+    <h3>My Contribution History</h3>
+    <div id="contributionHistory">
+      <p>No new contributions recorded in this session.</p>
+    </div>
+
+    <p class="demo-warning">
+  Contributions are recorded in SmartChama.
+  Pending contributions are subject to Treasurer verification.
+  M-Pesa demo entries are not confirmed payments.
+    </p>
+  </div>
+</section>
+
+<!-- SMARTCHAMA TREASURER DASHBOARD -->
+<section id="treasurer" class="hidden">
+  <div class="contribution-page">
+
+    <button type="button" class="back-btn"
+      onclick="showSection('dashboard')">
+      ← Back to Member Dashboard
+    </button>
+
+    <h2> Treasurer Dashboard</h2>
+    <p>Manage contributions and monitor group savings.</p>
+
+    <div class="dash-grid">
+      <div class="stat-card">
+        <p>Total Group Savings</p>
+        <h3 id="treasurerTotal">KES 0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending Records</p>
+        <h3 id="treasurerPending">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Approved Records</p>
+        <h3 id="treasurerApproved">0</h3>
+      </div>
+    </div>
+    
+
+<button type="button"
+  class="contribution-btn"
+  onclick="showSection('loan')">
+  Manage Loan Applications
+</button>
+
+<button type="button"
+  class="contribution-btn"
+  onclick="showSection('members')">
+  Manage Group Members
+</button>
+
+<button type="button"
+  class="contribution-btn"
+  onclick="showSection('reports')">
+  View Reports & Analytics
+</button>
+
+    <h3>Contribution Records</h3>
+
+    <div id="treasurerRecords">
+      <p>No contribution records yet.</p>
+    </div>
+    <h3>Loan Applications for Approval</h3>
+
+<div id="treasurerLoanRecords">
+  <p>No loan applications awaiting review.</p>
+</div>
+    
+<h3>Member Loan Repayments</h3>
+
+<div class="repayment-summary">
+  <h4>Total Verified Repayments</h4>
+  <p id="treasurerRepaymentTotal">KES 0</p>
+</div>
+
+<div id="treasurerRepaymentRecords">
+  <p>No repayment records yet.</p>
+</div>
+
+
+    <p class="demo-warning">
+      Demo mode: approvals are temporary browser records.
+      M-Pesa payments must be verified by the payment provider
+      before they can be marked as paid.
+    </p>
+
+  </div>
+</section>
+
+<!-- SMARTCHAMA MEMBER MANAGEMENT -->
+<section id="members" class="hidden">
+  <div class="contribution-page">
+
+    <button type="button" class="back-btn"
+      onclick="showSection('treasurer')">
+      ← Back to Treasurer
+    </button>
+
+    <h2>Member Management</h2>
+    <p>Manage your chama members.</p>
+
+    <div class="dash-grid">
+      <div class="stat-card">
+        <p>Total Members</p>
+        <h3 id="totalMembers">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Active Members</p>
+        <h3 id="activeMembers">0</h3>
+      </div>
+    </div>
+
+    <h3>Register New Member</h3>
+
+    <form id="memberForm">
+
+      <label for="memberFullName">Full Name</label>
+      <input type="text" id="memberFullName"
+        placeholder="Enter full name" required />
+
+      <label for="memberPhone">Phone Number</label>
+      <input type="tel" id="memberPhone"
+        placeholder="e.g. 0712345678" required />
+
+      <label for="memberRole">Member Role</label>
+      <select id="memberRole">
+        <option value="Member">Member</option>
+        <option value="Treasurer">Treasurer</option>
+        <option value="Secretary">Secretary</option>
+        <option value="Chairperson">Chairperson</option>
+      </select>
+
+      <button type="submit" class="contribution-btn">
+        Add Member
+      </button>
+    </form>
+
+    <h3>Registered Members</h3>
+
+    <input type="search" id="memberSearch"
+      placeholder="Search by name or phone number..." />
+
+    <div id="memberList">
+      <p>No members registered yet.</p>
+    </div>
+
+    <p class="demo-warning">
+      Demo mode: Member information is temporarily stored
+      in the browser and is not yet saved to a secure database.
+    </p>
+
+  </div>
+</section>
+  
+<!-- SECRETARY DASHBOARD -->
+<section id="secretary" class="hidden">
+
+  <h2>Secretary Dashboard</h2>
+  <p>Manage group minutes, projects and documents.</p>
+
+  <div class="dashboard-summary">
+
+    <div class="summary-card">
+      <h4>Total Minutes</h4>
+      <p id="secretaryTotalMinutes">0</p>
+    </div>
+
+    <div class="summary-card">
+      <h4>Published Minutes</h4>
+      <p id="secretaryPublishedMinutes">0</p>
+    </div>
+
+    <div class="summary-card">
+      <h4>Group Projects</h4>
+      <p id="secretaryProjects">0</p>
+    </div>
+
+    <div class="summary-card">
+      <h4>Certificates</h4>
+      <p id="secretaryCertificates">0</p>
+    </div>
+
+  </div>
+
+  <div class="dashboard-actions">
+
+    <button type="button">
+      Create Meeting Minutes
+    </button>
+
+    <button type="button">
+      Manage Documents
+    </button>
+
+    <button type="button">
+      View Group Projects
+    </button>
+
+    <button type="button">
+      Manage Certificates
+    </button>
+
+  </div>
+
+  <div id="secretaryWorkspace">
+
+  <h3>Create Meeting Minutes</h3>
+
+  <form id="minutesForm">
+
+    <label>Meeting Title</label>
+    <input type="text" id="minutesTitle"
+      placeholder="e.g. Monthly Group Meeting" required>
+
+    <label>Meeting Date</label>
+    <input type="date" id="minutesDate" required>
+
+    <label>Meeting Venue</label>
+    <input type="text" id="minutesVenue"
+      placeholder="Enter meeting venue">
+
+    <label>Members Present</label>
+    <textarea id="minutesAttendees"
+      placeholder="List members present"></textarea>
+
+    <label>Agenda</label>
+    <textarea id="minutesAgenda"
+      placeholder="Enter meeting agenda"></textarea>
+
+    <label>Discussion and Minutes</label>
+    <textarea id="minutesDiscussion"
+      placeholder="Write what was discussed..." required></textarea>
+
+    <label>Resolutions and Decisions</label>
+    <textarea id="minutesResolutions"
+      placeholder="Enter decisions made"></textarea>
+
+    <label>Action Points</label>
+    <textarea id="minutesActions"
+      placeholder="Enter tasks agreed and responsible members"></textarea>
+
+    <button type="submit">Save Meeting Minutes</button>
+
+  </form>
+
+  
+  <div id="savedMinutesList"></div>
+
+  </div>
+
+<!-- SMARTCHAMA MEETING & EVENTS MANAGER -->
+
+<hr>
+
+<div id="secretaryEvents">
+
+  <h3>📅 Meeting & Events Manager</h3>
+
+  <p>Create meetings and notify your Chama members.</p>
+
+  <form id="groupEventForm">
+
+    <label>Meeting Title</label>
+    <input
+      type="text"
+      id="eventTitle"
+      placeholder="e.g. Monthly Chama Meeting"
+      required
+    >
+
+    <label>Meeting Date</label>
+    <input
+      type="date"
+      id="eventDate"
+      required
+    >
+
+    <label>Meeting Time</label>
+    <input
+      type="time"
+      id="eventTime"
+      required
+    >
+
+    <label>Meeting Venue</label>
+    <input
+      type="text"
+      id="eventVenue"
+      placeholder="Enter meeting venue"
+      required
+    >
+
+    <label>Meeting Agenda</label>
+    <textarea
+      id="eventAgenda"
+      placeholder="Write the meeting agenda..."
+      required
+    ></textarea>
+
+    <label>Who should attend?</label>
+
+    <select id="eventRecipients" required>
+      <option value="all">All Active Members</option>
+      <option value="selected">Selected Members</option>
+    </select>
+
+    <div id="eventSelectedMembers" class="hidden">
+
+      <label>Select Members</label>
+
+      <div id="eventMemberList"></div>
+
+    </div>
+
+    <button type="submit">
+      📅 Publish Meeting
     </button>
 
   </form>
+
+  <h3>Published Meetings</h3>
+
+  <div id="publishedEvents">
+    <p>No meetings published yet.</p>
+  </div>
+
+  <p id="eventStatus"></p>
+
 </div>
 
+<!-- END SMARTCHAMA MEETING & EVENTS MANAGER -->
+
+  <!-- COMMUNICATION CENTRE -->
+  <hr>
+
+  <div id="secretaryCommunication">
+
+    <h3>Communication Centre 📢</h3>
+    <p>Send announcements and reminders to Chama members.</p>
+
     
-<section id="login" class="section">
-  <h2>Group Login</h2>
-  <p>Access your group's private dashboard.</p>
+<form id="announcementForm">
 
-  <div class="form-card">
-    <h3>Administrator Login</h3>
-    <p>Enter your account details to continue.</p>
+  <label>Message Title</label>
+  <input type="text" id="announcementTitle"
+    placeholder="e.g. Monthly Chama Meeting" required>
 
-    <form id="groupLoginForm">
+  <label>Message</label>
+  <textarea id="announcementMessage"
+    placeholder="Write your announcement here..." required></textarea>
 
-      <input
-        type="email"
-        id="loginEmail"
-        placeholder="Email Address"
-        required
-      >
+  <label>Who should receive this message?</label>
+  <select id="announcementRecipients" required>
+    <option value="all">All Active Members</option>
+    <option value="selected">Selected Members</option>
+  </select>
 
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Password"
-        required
-      >
+  <div id="selectedMembersArea" class="hidden">
+    <label>Select Members</label>
+    <div id="announcementMemberList"></div>
+  </div>
 
-      <button type="submit" class="btn primary">
-        Sign In
+  <label>How should members receive it?</label>
+  <select id="announcementChannel" required>
+    <option value="in_app">In-App Announcement</option>
+    <option value="email">Email</option>
+    <option value="sms">SMS</option>
+    <option value="both">Email and SMS</option>
+    <option value="all_channels">In-App, Email and SMS</option>
+  </select>
+
+  <button type="submit">Send Announcement</button>
+
+</form>
+
+
+    <h3>Communication History</h3>
+    <div id="announcementHistory">
+      <p>No announcements sent yet.</p>
+    </div>
+
+    </div>
+  <!-- END COMMUNICATION CENTRE -->
+
+  </div>
+  <!-- END SECRETARY WORKSPACE -->
+
+</section>
+<!-- END SECRETARY DASHBOARD -->
+
+
+<!-- SMARTCHAMA LOAN MANAGEMENT -->
+<section id="loan" class="hidden">
+  <div class="contribution-page">
+
+    <button type="button" class="back-btn"
+      onclick="showSection('dashboard')">
+      ← Back to Dashboard
+    </button>
+
+    <h2>Loan Management</h2>
+    <p>Apply for a loan and track your application.</p>
+
+    <div class="contribution-balance">
+      <p>My Outstanding Loan Balance</p>
+      <h2 id="myLoanBalance">KES 0</h2>
+    </div>
+
+    <h3>Apply for a Loan</h3>
+
+    <form id="loanForm">
+
+      <label for="loanAmount">Loan Amount (KES)</label>
+      <input type="number" id="loanAmount"
+        min="1" step="1"
+        placeholder="Enter amount requested" required />
+
+      <label for="loanPeriod">Repayment Period</label>
+      <select id="loanPeriod" required>
+        <option value="1">1 Month</option>
+        <option value="2">2 Months</option>
+        <option value="3">3 Months</option>
+        <option value="6">6 Months</option>
+        <option value="12">12 Months</option>
+      </select>
+
+      <label for="loanReason">Reason for Loan</label>
+      <textarea id="loanReason"
+        placeholder="Explain why you need the loan"
+        rows="4" required></textarea>
+
+      <button type="submit" class="contribution-btn">
+        Submit Loan Application
       </button>
-
     </form>
+
+<div id="myLoanList">
+  <p>No loan applications yet.</p>
+</div>
+
+    <h3>My Loan Applications</h3>
+
+    <div id="myLoanApplications">
+      <p>You have not submitted any loan applications.</p>
+    </div>
+
+    <p class="demo-warning">
+      Demo only: submitting an application does not mean
+      a loan has been approved or money disbursed.
+    </p>
+
+  </div>
+  
+<h3>Repay My Loan</h3>
+
+<form id="repaymentForm">
+
+  <label for="repaymentLoan">Select Approved Loan</label>
+  <select id="repaymentLoan" required>
+    <option value="">Choose a loan</option>
+  </select>
+
+  <label for="repaymentAmount">Repayment Amount (KES)</label>
+  <input
+    type="number"
+    id="repaymentAmount"
+    min="1"
+    step="1"
+    placeholder="Enter repayment amount"
+    required
+  />
+
+  <button type="submit" class="contribution-btn">
+    Submit Repayment
+  </button>
+
+</form>
+
+<h3>My Repayment History</h3>
+
+<div id="repaymentHistory">
+  <p>No repayments recorded yet.</p>
+</div>
+
+</section>
+
+<!-- SMARTCHAMA REPORTS AND ANALYTICS -->
+<section id="reports" class="hidden">
+  <div class="contribution-page">
+
+    <button type="button" class="back-btn"
+      onclick="showSection('treasurer')">
+      ← Back to Treasurer
+    </button>
+
+    <h2>Reports & Analytics</h2>
+    <p>Monitor your chama's financial performance.</p>
+
+    <div class="dash-grid">
+
+      <div class="stat-card">
+        <p>Total Approved Contributions</p>
+        <h3 id="reportContributions">KES 0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Approved Loans</p>
+        <h3 id="reportLoans">KES 0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Outstanding Loans</p>
+        <h3 id="reportOutstanding">KES 0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending Contributions</p>
+        <h3 id="reportPendingContributions">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending Loan Applications</p>
+        <h3 id="reportPendingLoans">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Registered Members</p>
+        <h3 id="reportMembers">0</h3>
+      </div>
+      <div class="report-card">
+  <h4>Total Verified Repayments</h4>
+  <p id="reportRepayments">KES 0</p>
+</div>
+
+<div class="report-card">
+  <h4>Fully Repaid Loans</h4>
+  <p id="reportPaidLoans">0</p>
+</div>
+
+<div class="report-card">
+  <h4>Pending Repayments</h4>
+  <p id="reportPendingRepayments">0</p>
+</div>
+
+    </div>
+
+    <h3>This Month's Approved Contributions</h3>
+
+    <div class="contribution-balance">
+      <p>Monthly Contribution Total</p>
+      <h2 id="monthlyContributions">KES 0</h2>
+    </div>
+
+    <h3>Financial Overview</h3>
+
+    <div id="financialOverview" class="loan-card">
+      <p>Your financial report will appear here.</p>
+    </div>
+
+    <button type="button"
+      class="contribution-btn"
+      onclick="renderSmartChamaReports()">
+      Refresh Reports
+    </button>
+
+    <p class="demo-warning">
+      Demo report: figures are based on temporary browser records.
+      Unverified M-Pesa payments are excluded. Loan repayments
+      are not yet included in this version.
+    </p>
+
   </div>
 </section>
 
-  </main>
+<nav class="smartchama-bottom-nav">
 
-  <footer>
-    <p>© 2026 SmartChama. All rights reserved.</p>
-    <p>Manage Together. Grow Together.</p>
-  </footer>
+  <button class="active" data-section="home"
+    onclick="showSection('home')">
+    🏠<span>Home</span>
+  </button>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="Script.js"></script>
+  <button data-section="secretary"
+    onclick="showSection('secretary')">
+    📝<span>Secretary</span>
+  </button>
 
+  <button data-section="contribute"
+    onclick="showSection('contribute')">
+    💰<span>Savings</span>
+  </button>
+
+  <button data-section="loan"
+    onclick="showSection('loan')">
+    🤝<span>Loans</span>
+  </button>
+
+  <button data-section="transactions"
+    onclick="showSection('transactions')">
+    📋<span>Activity</span>
+  </button>
+
+  <button data-section="members"
+    onclick="showSection('members')">
+    👥<span>Members</span>
+  </button>
+
+</nav>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="Script.js"></script>
+</>
+  
 </body>
 </html>

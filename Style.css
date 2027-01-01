@@ -1,305 +1,941 @@
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f7f5;
+  color: #18352b;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #172033;
+.topbar {
+  background: #124b38;
+  color: white;
+  padding: 20px;
+}
+
+.topbar h2 {
+  margin: 0 0 6px;
+}
+
+.topbar span {
+  font-size: 13px;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: 24px auto;
+}
+
+.welcome {
+  background: #176b4b;
+  color: white;
+  padding: 28px 22px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.welcome p {
   line-height: 1.6;
 }
 
-.navbar {
-  background: #102b46;
-  color: white;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 25px;
+button {
+  background: #f5c451;
+  color: #18352b;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
   font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
 }
 
-.logo span {
-  color: #22c55e;
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px #18352b10;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
+.card p {
+  color: #60736b;
+  line-height: 1.5;
 }
 
-nav a:hover {
-  color: #22c55e;
-}
-
-.hero {
-  background: linear-gradient(135deg, #102b46, #176b55);
-  color: white;
-  text-align: center;
-  padding: 100px 20px;
-}
-
-.tagline {
-  color: #86efac;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.hero h1 {
-  font-size: 45px;
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
-.hero p {
-  max-width: 650px;
-  margin: 0 auto 25px;
-}
-
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 13px 24px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.primary {
-  background: #22c55e;
-  color: #102b46;
+input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccd8d1;
+  border-radius: 8px;
 }
 
 .secondary {
-  border: 2px solid white;
-  color: white;
+  background: #e3ece7;
 }
 
-.section {
-  padding: 65px 7%;
-  text-align: center;
-}
-
-.section h2 {
-  font-size: 30px;
-  margin-bottom: 15px;
-  color: #102b46;
-}
-
-.group-types {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.group-card {
-  background: white;
-  padding: 30px 15px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-  font-weight: bold;
-  color: #176b55;
-}
-
-.form-card {
-  background: white;
-  max-width: 600px;
-  margin: 25px auto 0;
-  padding: 35px 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+.hidden {
+  display: none;
 }
 
 footer {
-  background: #102b46;
-  color: white;
   text-align: center;
-  padding: 25px 15px;
-  font-size: 14px;
+  padding: 24px;
+  color: #60736b;
 }
 
-@media (max-width: 600px) {
-  .navbar {
-    justify-content: center;
-    text-align: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 70px 18px;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .section h2 {
+@media (max-width: 420px) {
+  .welcome h1 {
     font-size: 25px;
   }
 }
-/* SMARTCHAMA NEW SECTIONS */
 
-#features,
-#how-it-works,
-#security {
-  scroll-margin-top: 30px;
+/* SMARTCHAMA MEMBER DASHBOARD */
+
+.dash-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-#features {
-  background: #eaf4f0;
+.dash-heading h2 {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
 }
 
-#how-it-works {
-  background: #f5f7fb;
+.dash-heading p {
+  color: #60736b;
+  margin: 5px 0;
 }
 
-#security {
-  background: #102b46;
+.dash-heading .small-text {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #176b4b;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #176b4b;
   color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
 }
 
-#security h2 {
-  color: #22c55e;
-}
-
-#security p {
-  max-width: 750px;
-  margin: 15px auto;
-}
-
-/* CLEAR BUTTONS */
-
-.hero-buttons .btn {
-  min-width: 170px;
-  text-align: center;
-  transition: 0.3s ease;
-}
-
-.hero-buttons .btn:hover {
-  transform: translateY(-3px);
-  opacity: 0.9;
-}
-
-.primary {
-  background: #22c55e;
-  color: #102b46;
-}
-
-.secondary {
-  border: 2px solid white;
+.balance-card {
+  background: linear-gradient(135deg, #124b38, #21845c);
   color: white;
+  padding: 24px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
 }
 
-/* FEATURE AND STEP CARDS */
-
-.group-card,
-.feature-card {
-  transition: 0.3s ease;
+.balance-card p {
+  color: #e1f2e8;
+  font-size: 13px;
 }
 
-.group-card:hover,
-.feature-card:hover {
-  transform: translateY(-5px);
+.balance-card h1 {
+  font-size: clamp(23px, 6vw, 32px);
+  margin: 15px 0;
 }
 
-/* MOBILE NAVIGATION */
-
-nav a {
-  padding: 6px 0;
+.dash-grid,
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-@media (max-width: 600px) {
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-    max-width: 280px;
-  }
-}
-/* GROUP REGISTRATION FORM */
-
-.form-card {
-  background: #ffffff;
-  max-width: 600px;
-  margin: 25px auto;
-  padding: 30px 22px;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  text-align: left;
+.stat-card {
+  background: white;
+  padding: 16px 12px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #18352b0d;
+  min-width: 0;
 }
 
-.form-card h3 {
-  color: #102b46;
-  text-align: center;
-  margin-bottom: 10px;
+.stat-card span {
+  font-size: 23px;
 }
 
-.form-card h4 {
-  color: #176b55;
-  margin: 22px 0 12px;
+.stat-card p {
+  font-size: 13px;
+  color: #60736b;
 }
 
-.form-card p {
-  text-align: center;
-  margin-bottom: 15px;
+.stat-card h3 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
-.form-card input,
-.form-card select {
+.section-title {
+  margin: 25px 0 14px;
+}
+
+.action-grid button {
   width: 100%;
+  min-height: 54px;
+  margin: 0;
+  background: #176b4b;
+  color: white;
+  line-height: 1.4;
+}
+
+.transaction-list {
+  background: white;
+  padding: 0 14px;
+  border-radius: 12px;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.transaction strong {
+  font-size: 13px;
+}
+
+.transaction p {
+  color: #60736b;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.positive {
+  color: #16815a;
+}
+
+.negative {
+  color: #c24141;
+}
+
+.demo-note {
+  color: #60736b;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 18px 0;
+}
+
+@media (max-width: 360px) {
+  .transaction {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dash-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px 9px;
+  }
+}
+
+/* SMARTCHAMA CONTRIBUTIONS */
+.contribution-page {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.contribution-page h2 {
+  color: #087443;
+  margin-bottom: 8px;
+}
+
+.contribution-page label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-weight: bold;
+  color: #26352d;
+}
+
+.contribution-page input,
+.contribution-page select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5e1da;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.contribution-balance {
+  background: linear-gradient(135deg, #087443, #10a56a);
+  color: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin: 22px 0;
+}
+
+.contribution-balance p {
+  margin: 0;
+}
+
+.contribution-balance h2 {
+  color: white;
+  font-size: 26px;
+  margin-top: 10px;
+}
+
+.contribution-btn {
+  width: 100%;
+  margin-top: 22px;
   padding: 14px;
-  margin: 8px 0;
-  border: 1px solid #cbd5e1;
+  background: #087443;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.back-btn {
+  padding: 10px 14px;
+  background: #e8f5ed;
+  color: #087443;
+  border: none;
+  border-radius: 8px;
+}
+
+.demo-warning {
+  font-size: 13px;
+  color: #8a5a00;
+  background: #fff6df;
+  padding: 10px;
   border-radius: 7px;
+}
+
+.contribution-record {
+  padding: 13px;
+  margin: 10px 0;
+  background: #f1f8f4;
+  border-left: 4px solid #087443;
+  border-radius: 7px;
+}
+
+.contribution-record p {
+  margin: 5px 0;
+}
+
+/* TREASURER DASHBOARD */
+#treasurer .stat-card {
+  background: #f0f8f3;
+  border: 1px solid #d7eadf;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+#treasurer .stat-card p {
+  color: #52645a;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+#treasurer .stat-card h3 {
+  color: #087443;
+  margin: 0;
+  font-size: 21px;
+}
+
+.treasurer-record {
+  border: 1px solid #dce8e0;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  background: #ffffff;
+}
+
+.treasurer-record p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.treasurer-record button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  margin: 6px 6px 0 0;
+  color: #ffffff;
+  background: #087443;
+}
+
+.treasurer-record .reject-btn {
+  background: #b42318;
+}
+
+.record-status {
+  font-weight: bold;
+  color: #087443;
+}
+
+/* SMARTCHAMA MEMBER MANAGEMENT */
+
+#members .stat-card {
+  background: #f0f8f3;
+  border: 1px solid #d7eadf;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+#members input,
+#members select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 10px;
+  border: 1px solid #d5e1da;
+  border-radius: 9px;
+  box-sizing: border-box;
   font-size: 15px;
-  background: #f8fafc;
+}
+
+.member-card {
+  background: #f5faf6;
+  border: 1px solid #dce8e0;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 12px 0;
+}
+
+.member-card h4 {
+  color: #087443;
+  margin: 0 0 10px;
+}
+
+.member-card p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.member-active {
+  color: #087443;
+  font-weight: bold;
+}
+
+/* SMARTCHAMA REPORTS AND ANALYTICS */
+
+#reports .stat-card {
+  background: #f0f8f3;
+  border: 1px solid #d7eadf;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+#reports .stat-card p {
+  color: #52645a;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+#reports .stat-card h3 {
+  color: #087443;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+#reports .contribution-balance {
+  margin: 20px 0;
+}
+
+#reports .loan-card {
+  line-height: 1.7;
+}
+
+#reports .contribution-btn {
+  cursor: pointer;
+}
+
+/* SMARTCHAMA REPAYMENT FORM STYLING */
+
+#repaymentForm {
+  background: #ffffff;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e3ebe7;
+}
+
+#repaymentForm label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: #244438;
+}
+
+#repaymentForm select,
+#repaymentForm input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #d5e0da;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 16px;
+  color: #263b32;
   outline: none;
 }
 
-.form-card input:focus,
-.form-card select:focus {
-  border-color: #22c55e;
-  box-shadow: 0 0 5px rgba(34,197,94,0.2);
+#repaymentForm select:focus,
+#repaymentForm input:focus {
+  border-color: #087b4b;
+  box-shadow: 0 0 0 3px rgba(8, 123, 75, 0.12);
 }
 
-.form-card button {
+#repaymentForm button {
+  display: block;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 22px;
+  padding: 16px;
   border: none;
+  border-radius: 10px;
+  background: #087b4b;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 16px;
 }
+
+#repaymentForm button:active {
+  transform: scale(0.98);
+}
+
+#repaymentHistory {
+  background: #ffffff;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 14px;
+  border: 1px solid #e3ebe7;
+}
+
+#repaymentHistory .loan-record {
+  padding: 14px;
+  margin-bottom: 12px;
+  border-left: 4px solid #087b4b;
+  background: #f3f8f5;
+  border-radius: 8px;
+}
+
+#repaymentHistory p {
+  margin: 8px 0;
+  color: #34483e;
+}
+
+#repaymentForm h3,
+#repaymentHistory h3 {
+  color: #087b4b;
+}
+.smartchama-bottom-nav button.active {
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.smartchama-bottom-nav button {
+  transition: 0.2s ease;
+}
+/* SmartChama mobile dashboard */
+@media (max-width: 600px) {
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .services .card {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .services .card h3 {
+    font-size: 16px;
+  }
+
+  .services .card p {
+    font-size: 13px;
+  }
+
+  .services .card button {
+    width: 100%;
+    font-size: 12px;
+  }
+}
+/* Home dashboard summary cards */
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.summary-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #2563eb;
+}
+
+.summary-card h4 {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0 0 10px;
+}
+
+.summary-card p {
+  font-size: 19px;
+  font-weight: bold;
+  color: #1e293b;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 350px) {
+  .dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+}
+/* SECRETARY MINUTES FORM */
+
+#secretaryWorkspace {
+  margin-top: 20px;
+}
+
+#secretaryWorkspace h3 {
+  color: #174c38;
+  margin-bottom: 18px;
+}
+
+#minutesForm {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+#minutesForm label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #263b32;
+}
+
+#minutesForm input,
+#minutesForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5d0;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #f9fbfa;
+  font-family: inherit;
+}
+
+#minutesForm textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+#minutesForm input:focus,
+#minutesForm textarea:focus {
+  outline: none;
+  border-color: #16834f;
+  background: #ffffff;
+}
+
+#minutesForm button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: #16834f;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#minutesForm button:active {
+  background: #105f39;
+}
+
+/* SMARTCHAMA COMMUNICATION CENTRE */
+
+#secretaryCommunication {
+  background: #ffffff;
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+#secretaryCommunication h3 {
+  color: #14532d;
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+
+#secretaryCommunication p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#announcementForm {
+  background: #f8fafc;
+  padding: 18px;
+  margin-top: 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+#announcementForm label {
+  display: block;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 15px;
+  margin-bottom: 7px;
+}
+
+#announcementForm input,
+#announcementForm textarea,
+#announcementForm select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+#announcementForm input:focus,
+#announcementForm textarea:focus,
+#announcementForm select:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+#announcementForm textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#announcementForm button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: #15803d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#announcementForm button:active {
+  transform: scale(0.98);
+}
+
+#selectedMembersArea {
+  background: #ecfdf5;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+
+#announcementHistory {
+  background: #f8fafc;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  min-height: 55px;
+}
+
+/* SMARTCHAMA MEETING & EVENTS MANAGER */
+
+#secretaryEvents {
+  background: #ffffff;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#secretaryEvents h3 {
+  color: #14532d;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+#secretaryEvents p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+#groupEventForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#groupEventForm label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+#groupEventForm input,
+#groupEventForm textarea,
+#groupEventForm select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 15px;
+  outline: none;
+}
+
+#groupEventForm input:focus,
+#groupEventForm textarea:focus,
+#groupEventForm select:focus {
+  border-color: #16a34a;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+
+#groupEventForm textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#groupEventForm button {
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+#groupEventForm button:active {
+  background: #166534;
+  transform: scale(0.98);
+}
+
+#eventSelectedMembers {
+  background: #f0fdf4;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #bbf7d0;
+}
+
+#eventMemberList {
+  margin-top: 10px;
+}
+
+#eventMemberList label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#eventMemberList input[type="checkbox"] {
+  width: auto;
+  accent-color: #15803d;
+}
+
+#publishedEvents {
+  margin-top: 15px;
+}
+
+#eventStatus {
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  #secretaryEvents {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  #secretaryEvents h3 {
+    font-size: 18px;
+  }
+
+  #groupEventForm input,
+  #groupEventForm textarea,
+  #groupEventForm select {
+    font-size: 14px;
+  }
+}
+
+/* END MEETING & EVENTS STYLING */
